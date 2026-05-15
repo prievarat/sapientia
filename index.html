@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Osztálytermi Asszisztens</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Színek (HEX) */
+      --primary-300: #F9C97A; 
+      --primary-500: #F4A329; 
+      --primary-700: #B45309;
+      --secondary-300: #7EDAD6; 
+      --secondary-500: #2BB6B4; 
+      --secondary-700: #0F766E;
+      --accent-300: #F49DB8; 
+      --accent-500: #E8467B; 
+      --accent-700: #A61E4D;
+      --bg: #FFF7F2; 
+      --surface: #FFFFFF; 
+      --surface-alt: #F5F7FA; 
+      --border: #E6E9EF;
+      --text: #1F2937; 
+      --text-2: #4B5563; 
+      --text-muted: #6B7280; 
+      --text-inverse: #FFFFFF;
+      --success: #2F9E44; 
+      --warning: #F59F00; 
+      --error: #D92D20; 
+      --info: #2563EB;
+
+      /* Tipográfia */
+      --font-main: "Inter", "Nunito", system-ui, sans-serif;
+      
+      /* Spacing & Kerekítés */
+      --sp-4: 4px;
+      --sp-8: 8px;
+      --sp-12: 12px;
+      --sp-16: 16px;
+      --sp-24: 24px;
+      --radius-card: 16px;
+      --radius-pill: 9999px;
+
+      /* Árnyék */
+      --shadow-card: 0 4px 14px rgba(17,24,39,0.08);
+      --transition: 180ms ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background-color: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.5;
+      padding: var(--sp-24);
+    }
+
+    h1 { font-size: 32px; color: var(--primary-700); margin-bottom: var(--sp-8); }
+    h2 { font-size: 24px; margin-bottom: var(--sp-16); }
+    h3 { font-size: 18px; color: var(--text-2); }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--sp-24);
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        grid-template-columns: 350px 1fr;
+      }
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      padding: var(--sp-24);
+    }
+
+    textarea {
+      width: 100%;
+      height: 250px;
+      padding: var(--sp-12);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: var(--font-main);
+      font-size: 16px;
+      color: var(--text);
+      resize: vertical;
+      transition: var(--transition);
+      margin-bottom: var(--sp-16);
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: var(--secondary-500);
+      box-shadow: 0 0 0 2px var(--secondary-300);
+    }
+
+    .input-group {
+      display: flex;
+      gap: var(--sp-12);
+      margin-bottom: var(--sp-16);
+      align-items: center;
+    }
+
+    input[type="number"] {
+      width: 80px;
+      padding: var(--sp-8) var(--sp-12);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: var(--font-main);
+      font-size: 16px;
+    }
+    
+    input[type="number"]:focus {
+      outline: none;
+      border-color: var(--secondary-500);
+      box-shadow: 0 0 0 2px var(--secondary-300);
+    }
+
+    button {
+      font-family: var(--font-main);
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: var(--radius-pill);
+      padding: var(--sp-8) var(--sp-16);
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+    }
+
+    button:focus-visible {
+      outline: 2px solid var(--secondary-500);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background-color: var(--primary-700);
+      color: var(--text-inverse);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(95%);
+      box-shadow: 0 2px 8px rgba(180, 83, 9, 0.3);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--primary-700);
+      border: 2px solid var(--primary-300);
+    }
+
+    .btn-secondary:hover {
+      background-color: rgba(249, 201, 122, 0.24);
+    }
+
+    .btn-accent {
+      background-color: var(--accent-700);
+      color: var(--text-inverse);
+    }
+
+    .btn-accent:hover {
+      filter: brightness(95%);
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--sp-16);
+      margin-bottom: var(--sp-24);
+    }
+    
+    @media (min-width: 640px) {
+      .action-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .results-area {
+      background-color: var(--surface-alt);
+      border-radius: var(--radius-card);
+      padding: var(--sp-24);
+      min-height: 200px;
+      border: 1px dashed var(--border);
+    }
+
+    /* Csoportok és Lista stílusok */
+    .student-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--sp-8);
+    }
+
+    .student-pill {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      padding: var(--sp-4) var(--sp-12);
+      border-radius: var(--radius-pill);
+      font-size: 14px;
+      color: var(--text-2);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      animation: fadeIn 0.3s ease;
+    }
+
+    .groups-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: var(--sp-16);
+    }
+
+    .group-card {
+      background-color: var(--surface);
+      border: 2px solid var(--secondary-300);
+      border-radius: 12px;
+      padding: var(--sp-16);
+    }
+
+    .group-card h3 {
+      color: var(--secondary-700);
+      margin-bottom: var(--sp-8);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: var(--sp-4);
+    }
+
+    .group-card ul {
+      list-style: none;
+    }
+
+    .group-card li {
+      padding: var(--sp-4) 0;
+      color: var(--text);
+      font-size: 16px;
+    }
+
+    /* Sorsolás Modal Overlay */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-color: rgba(31, 41, 55, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: var(--transition);
+      z-index: 100;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      background-color: var(--surface);
+      padding: 40px;
+      border-radius: var(--radius-card);
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      transform: translateY(20px);
+      transition: var(--transition);
+      max-width: 400px;
+      width: 90%;
+    }
+
+    .modal-overlay.active .modal-card {
+      transform: translateY(0);
+    }
+
+    .winner-name {
+      font-size: 32px;
+      font-weight: 600;
+      color: var(--accent-700);
+      margin: var(--sp-16) 0;
+    }
+
+    .label-text {
+      font-size: 14px;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: var(--sp-4);
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Bal oldalsáv: Adatbevitel -->
+    <aside>
+      <div class="card">
+        <h1>Névsor</h1>
+        <p style="color: var(--text-2); margin-bottom: var(--sp-16);">Írd be vagy másold be a diákok neveit, soronként egyet.</p>
+        
+        <label for="studentNames" class="label-text">Diákok nevei</label>
+        <textarea id="studentNames" placeholder="Például:&#10;Anna&#10;Bence&#10;Csaba&#10;Obi-wan"></textarea>
+        
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <span id="studentCount" style="font-size: 14px; color: var(--text-muted); font-weight: 600;">Létszám: 0</span>
+          <button class="btn-secondary" onclick="saveList()" style="font-size: 14px; padding: var(--sp-4) var(--sp-12);">Lista mentése</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Jobb oldalsáv: Akciók és Eredmények -->
+    <main>
+      <div class="card" style="margin-bottom: var(--sp-24);">
+        <h2>Mit szeretnél tenni?</h2>
+        
+        <div class="action-grid">
+          <button class="btn-primary" onclick="shuffleAndDisplay()">
+            Sorrend keverése
+          </button>
+          
+          <button class="btn-accent" onclick="drawOneStudent()">
+            Egy diák sorsolása
+          </button>
+          
+          <div style="display: flex; flex-direction: column; gap: var(--sp-8);">
+            <div style="display: flex; gap: var(--sp-8); align-items: center;">
+              <input type="number" id="groupCount" min="2" max="20" value="3" aria-label="Csoportok száma">
+              <span class="label-text" style="margin: 0;">csoport</span>
+            </div>
+            <button class="btn-secondary" onclick="createGroups()" style="width: 100%;">
+              Csoportok készítése
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Eredmények megjelenítése -->
+      <div class="results-area" id="resultsArea">
+        <div style="text-align: center; color: var(--text-muted); margin-top: 40px;">
+          Kattints az egyik fenti gombra az eredmények megjelenítéséhez!
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Sorsolás Modal -->
+  <div class="modal-overlay" id="winnerModal">
+    <div class="modal-card">
+      <h3 style="color: var(--text-2);">A szerencsés kiválasztott:</h3>
+      <div class="winner-name" id="winnerName">Név</div>
+      <button class="btn-primary" onclick="closeModal()">Szuper!</button>
+    </div>
+  </div>
+
+  <script>
+    const textarea = document.getElementById('studentNames');
+    const countDisplay = document.getElementById('studentCount');
+    const resultsArea = document.getElementById('resultsArea');
+    const winnerModal = document.getElementById('winnerModal');
+    const winnerNameDisplay = document.getElementById('winnerName');
+
+    // Inicializálás
+    document.addEventListener('DOMContentLoaded', () => {
+      const savedNames = localStorage.getItem('studentNames');
+      if (savedNames) {
+        textarea.value = savedNames;
+      }
+      updateCount();
+    });
+
+    textarea.addEventListener('input', updateCount);
+
+    function updateCount() {
+      const names = getNames();
+      countDisplay.textContent = `Létszám: ${names.length}`;
+    }
+
+    function saveList() {
+      localStorage.setItem('studentNames', textarea.value);
+      
+      // Vizuális visszajelzés
+      const btn = event.target;
+      const originalText = btn.textContent;
+      btn.textContent = "Mentve!";
+      btn.style.backgroundColor = "var(--success)";
+      btn.style.color = "var(--text-inverse)";
+      btn.style.borderColor = "var(--success)";
+      
+      setTimeout(() => {
+        btn.textContent = originalText;
+        btn.style.backgroundColor = "";
+        btn.style.color = "";
+        btn.style.borderColor = "";
+      }, 1500);
+    }
+
+    function getNames() {
+      return textarea.value
+        .split('\n')
+        .map(name => name.trim())
+        .filter(name => name.length > 0);
+    }
+
+    function shuffleArray(array) {
+      const newArray = [...array];
+      for (let i = newArray.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+      }
+      return newArray;
+    }
+
+    // 1. Funkció: Sorrend keverése
+    function shuffleAndDisplay() {
+      const names = getNames();
+      if (names.length === 0) {
+        showEmptyState();
+        return;
+      }
+
+      const shuffled = shuffleArray(names);
+      
+      let html = '<h2 style="color: var(--primary-700);">Véletlenszerű Névsor</h2><ul class="student-list">';
+      shuffled.forEach(name => {
+        html += `<li class="student-pill">${name}</li>`;
+      });
+      html += '</ul>';
+      
+      resultsArea.innerHTML = html;
+    }
+
+    // 2. Funkció: Egy diák sorsolása
+    function drawOneStudent() {
+      const names = getNames();
+      if (names.length === 0) {
+        showEmptyState();
+        return;
+      }
+
+      const randomIndex = Math.floor(Math.random() * names.length);
+      const winner = names[randomIndex];
+
+      winnerNameDisplay.textContent = winner;
+      winnerModal.classList.add('active');
+    }
+
+    function closeModal() {
+      winnerModal.classList.remove('active');
+    }
+
+    // 3. Funkció: Csoportok létrehozása
+    function createGroups() {
+      const names = getNames();
+      if (names.length === 0) {
+        showEmptyState();
+        return;
+      }
+
+      const groupCountInput = document.getElementById('groupCount').value;
+      const numGroups = parseInt(groupCountInput, 10);
+
+      if (isNaN(numGroups) || numGroups < 1) {
+        resultsArea.innerHTML = '<div style="color: var(--error); text-align: center;">Kérlek, adj meg egy érvényes csoportszámot!</div>';
+        return;
+      }
+
+      const shuffled = shuffleArray(names);
+      
+      // Csoportok inicializálása
+      const groups = Array.from({ length: numGroups }, () => []);
+
+      // Diákok szétosztása egyenletesen
+      shuffled.forEach((name, index) => {
+        groups[index % numGroups].push(name);
+      });
+
+      let html = `<h2 style="color: var(--secondary-700);">Csoportok (${numGroups})</h2><div class="groups-grid">`;
+      
+      groups.forEach((group, index) => {
+        html += `
+          <div class="group-card">
+            <h3>${index + 1}. Csoport</h3>
+            <ul>
+              ${group.map(student => `<li>${student}</li>`).join('')}
+            </ul>
+          </div>
+        `;
+      });
+      
+      html += '</div>';
+      resultsArea.innerHTML = html;
+    }
+
+    function showEmptyState() {
+      resultsArea.innerHTML = `
+        <div style="text-align: center; color: var(--error); margin-top: 40px;">
+          Kérlek, adj meg legalább egy nevet a listában!
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>
